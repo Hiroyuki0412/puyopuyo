@@ -1,0 +1,106 @@
+.game-board {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 0 40px rgba(100, 100, 255, 0.2),
+    inset 0 0 60px rgba(0, 0, 0, 0.4);
+  background: rgba(5, 5, 20, 0.85);
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 52px);
+  grid-template-rows: repeat(12, 52px);
+  gap: 2px;
+  padding: 6px;
+}
+
+.cell {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.08s;
+  position: relative;
+}
+
+.cell.filled {
+  background: var(--puyo-color);
+  border: none;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px var(--puyo-color),
+    0 0 24px color-mix(in srgb, var(--puyo-color) 40%, transparent),
+    inset 0 4px 8px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3);
+  animation: puyo-appear 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.ghost {
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--puyo-color);
+  opacity: 0.45;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--puyo-color) 50%, transparent);
+}
+
+.cell.popping {
+  animation: puyo-pop calc(0.5s + var(--pop-delay, 0ms)) ease-out forwards;
+}
+
+@keyframes puyo-appear {
+  from { transform: scale(0.5); opacity: 0.5; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes puyo-pop {
+  0%   { transform: scale(1);    opacity: 1; }
+  30%  { transform: scale(1.4);  opacity: 1; }
+  60%  { transform: scale(0.8);  opacity: 0.7; filter: blur(2px); }
+  100% { transform: scale(0);    opacity: 0; filter: blur(4px); }
+}
+
+/* ── Screen shake on landing ─────────────────────────── */
+.game-board.shaking {
+  animation: board-shake 0.30s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes board-shake {
+  0%,  100% { transform: translateY(0); }
+  18%        { transform: translateY(-6px); }
+  36%        { transform: translateY(4px); }
+  54%        { transform: translateY(-3px); }
+  72%        { transform: translateY(2px); }
+  90%        { transform: translateY(-1px); }
+}
+
+/* ── Cell bounce on landing ──────────────────────────── */
+.cell.filled.landing {
+  animation: cell-bounce 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes cell-bounce {
+  0%   { transform: scaleY(1)    scaleX(1);    }
+  18%  { transform: scaleY(0.65) scaleX(1.28); }
+  38%  { transform: scaleY(1.18) scaleX(0.88); }
+  58%  { transform: scaleY(0.92) scaleX(1.06); }
+  78%  { transform: scaleY(1.04) scaleX(0.98); }
+  100% { transform: scaleY(1)    scaleX(1);    }
+}
+
+/* ── Chain flash overlay ─────────────────────────────── */
+.chain-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+  animation: flash 0.5s ease-out;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}

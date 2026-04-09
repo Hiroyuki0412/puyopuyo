@@ -1,0 +1,45 @@
+.score-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 110px;
+}
+
+.stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.stat.highlight {
+  border-color: rgba(100, 200, 255, 0.3);
+}
+
+.stat.glow {
+  border-color: rgba(255, 200, 50, 0.5);
+  box-shadow: 0 0 20px rgba(255, 200, 50, 0.2);
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 10px rgba(255,200,50,0.2); }
+  to   { box-shadow: 0 0 30px rgba(255,200,50,0.5); }
+}
+
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.35);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
